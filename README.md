@@ -2,6 +2,8 @@
 
 [English](README.en.md) / [CardputerZero 公式サイト(M5Stack)](https://docs.m5stack.com/en/CardputerZero)
 
+![CardputerZero App Manager。ストアのアプリを SSH 経由でインストール・更新・削除するツール](docs/images/ogp.png)
+
 [CardputerZero Store](https://cardputer.cc/#/apps) のアプリを、手元のパソコンから SSH 経由でインストール・一覧表示・更新・削除するツールです。ブラウザからもターミナルからも使えます。
 
 ## 必要なもの

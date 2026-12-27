@@ -2,6 +2,8 @@
 
 [日本語](README.md) / [CardputerZero official site (M5Stack)](https://docs.m5stack.com/en/CardputerZero)
 
+![CardputerZero App Manager: install, update and remove store apps over SSH](docs/images/ogp.png)
+
 Install, list, update and remove apps from the [CardputerZero Store](https://cardputer.cc/#/apps) over SSH from your computer, in a web browser or in a terminal.
 
 ## Requirements
