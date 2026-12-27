@@ -11,8 +11,6 @@
 
 If Wi-Fi also hangs while idle, or other work runs out of memory, the steps below keep them enabled all the time. Do this only if you need it.
 
-Replace `user@host` in the commands with your device. Apart from the checks, the commands change device settings. Do not run them while an install or another task is running.
-
 ## Connect Cardputer by SSH
 ```bash
 ssh user@host_or_ip_addres_of_cardputer
