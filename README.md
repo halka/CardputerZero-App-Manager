@@ -23,7 +23,7 @@ ssh ユーザー名@ホスト名
 
 ## ブラウザから使う
 
-[![デモ動画を再生(約48秒)](docs/images/demo-thumbnail.png)](docs/images/demo.mp4)
+[![デモ動画を再生(約48秒)](docs/images/demo-thumbnail.png)](https://youtu.be/vq94tq5fFhw)
 
 画像をクリックするとデモ動画(約48秒)を開きます。待ち時間は早送りし、ホスト名とユーザー名は差し替えています。
 
