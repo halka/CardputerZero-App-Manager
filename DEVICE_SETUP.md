@@ -14,6 +14,8 @@
 ## SSHでCardputerに接続する
 ```bash
 ssh user@host_or_ip_addres_of_cardputer
+```
+
 ## Wi-Fi の省電力を切る
 
 省電力が有効だと、Wi-Fi が固まって SSH がつながらなくなることがあります。切ると、バッテリーの減りは少し早くなります。以下は NetworkManager を使っている本体向けです。
