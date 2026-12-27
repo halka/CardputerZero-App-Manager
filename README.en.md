@@ -23,7 +23,7 @@ ssh user@host
 
 ## Web browser
 
-[![Play the demo video (about 48 s)](docs/images/demo-thumbnail.png)](docs/images/demo.mp4)
+[![Play the demo video (about 48 s)](docs/images/demo-thumbnail.png)](https://youtu.be/vq94tq5fFhw)
 
 Click the image to open the demo video (about 48 s). Waiting time is sped up, and the host and user names are replaced.
 
