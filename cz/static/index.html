@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CardputerZero App Manager</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>CardputerZero App Manager</h1>
+    <div id="header-tools">
+      <fieldset id="theme" aria-label="Theme">
+        <label><input type="radio" name="theme" value="light dark" checked><span>Auto</span></label>
+        <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+      </fieldset>
+      <a href="https://cardputer.cc/#/apps" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+    </div>
+  </header>
+
+  <form id="connect">
+    <label>Host / IP Address <input id="host" required placeholder="mycardputer.local" autocomplete="off"></label>
+    <label>Username <input id="user" required autocomplete="username"></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password"></label>
+    <button id="connect-button" class="primary">Connect</button>
+  </form>
+  <p id="status" role="status">Not connected.</p>
+
+  <section id="device" hidden aria-label="Device status">
+    <div><span id="dot"></span> <strong id="link"></strong> <span id="checked"></span></div>
+    <dl id="info"></dl>
+  </section>
+
+  <section id="progress" hidden aria-label="Task status">
+    <strong id="count"></strong>
+    <div id="counts">
+      <span class="badge done" id="finished"></span>
+      <span class="badge failed" id="failed"></span>
+      <span class="badge skip" id="skipped"></span>
+    </div>
+    <progress id="bar" max="100" value="0"></progress>
+    <div id="plan-box">
+      <table id="plan" hidden>
+        <thead><tr><th>Name</th><th>Version</th><th>Progress</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <nav id="tabs" role="tablist">
+    <button role="tab" data-tab="list" aria-selected="true" disabled>List</button>
+    <button role="tab" data-tab="install" aria-selected="false" disabled>Install</button>
+    <button role="tab" data-tab="update" aria-selected="false" disabled>Update</button>
+    <button role="tab" data-tab="remove" aria-selected="false" disabled>Remove</button>
+  </nav>
+
+  <section id="panel-list" hidden>
+    <div class="actions"><button id="refresh">Refresh</button></div>
+    <div class="search">
+      <input type="search" id="search-list" placeholder="Search name, description, code…" aria-label="Search apps" autocomplete="off">
+      <span id="found-list" role="status"></span>
+    </div>
+    <table id="table-list">
+      <thead><tr><th>Name</th><th>Code</th><th>Installed</th><th>Latest</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="panel-install" hidden>
+    <div class="actions"><button id="install-selected" class="primary">Install selected</button></div>
+    <div class="search">
+      <input type="search" id="search-install" placeholder="Search the store: name, description, code…" aria-label="Search the store" autocomplete="off">
+      <span id="found-install" role="status"></span>
+    </div>
+    <div class="scroll-box">
+      <table id="table-install">
+        <thead><tr><th></th><th>Name</th><th>Code</th><th>Latest</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="panel-update" hidden>
+    <div class="actions">
+      <button id="update-selected">Update selected</button>
+      <button id="update-all" class="primary">Update all</button>
+    </div>
+    <div class="search">
+      <input type="search" id="search-update" placeholder="Search name, description, code…" aria-label="Search apps" autocomplete="off">
+      <span id="found-update" role="status"></span>
+    </div>
+    <table id="table-update">
+      <thead><tr><th><input type="checkbox" class="select-all" aria-label="Select all"></th>
+        <th>Name</th><th>Code</th><th>Installed</th><th>Latest</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="panel-remove" hidden>
+    <div class="actions"><button id="remove-selected" class="danger">Remove selected</button></div>
+    <div class="search">
+      <input type="search" id="search-remove" placeholder="Search name, description, code…" aria-label="Search apps" autocomplete="off">
+      <span id="found-remove" role="status"></span>
+    </div>
+    <table id="table-remove">
+      <thead><tr><th><input type="checkbox" class="select-all" aria-label="Select all"></th>
+        <th>Name</th><th>Code</th><th>Installed</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <details id="terminal">
+    <summary>Terminal output</summary>
+    <div class="actions">
+      <button type="button" id="copy-log" class="always">Copy all</button>
+      <span id="copy-info" role="status"></span>
+    </div>
+    <pre id="log"></pre>
+  </details>
+
+  <dialog id="confirm">
+    <h2>Remove these apps?</h2>
+    <ul id="confirm-list"></ul>
+    <form method="dialog" class="actions">
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="remove" class="danger">Remove</button>
+    </form>
+  </dialog>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/tables.js"></script>
+  <script src="/js/progress.js"></script>
+  <script src="/js/server.js"></script>
+  <script src="/js/device.js"></script>
+  <script src="/js/search.js"></script>
+  <script src="/js/main.js"></script>
+  <footer>
+    <p>CardputerZero App Manager by <a href="https://github.com/halka" target="_blank" rel="noopener noreferrer">halka</a></p>
+  </footer>
+</body>
+</html>
