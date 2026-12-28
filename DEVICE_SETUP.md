@@ -1,76 +1,76 @@
-# CardputerZero: Wi-Fi 省電力オフとスワップを恒久化する(任意)
+# CardputerZero: make Wi-Fi power save off and swap permanent (optional)
 
-[English](DEVICE_SETUP.en.md) / [README に戻る](README.md)
+[English | 英語版](DEVICE_SETUP.md) / [日本語](DEVICE_SETUP.ja.md) / [Back to README](README.md)
 
-`cz-install.py` は、インストールなどの作業中だけ次の対策をして、終わったら元に戻します。
+`cz-install.py` applies these workarounds only while it works, then restores the device.
 
-| 対策 | 作業中の動き |
+| Workaround | When it is applied |
 | --- | --- |
-| Wi-Fi の省電力 | インストール・更新・削除の間だけ切る |
-| スワップ | インストール・更新の間だけ 1GB を追加する |
+| Wi-Fi power save off | During install, update and remove |
+| 1 GB of extra swap | During install and update |
 
-待機中にも Wi-Fi が固まる、ほかの作業でもメモリが足りない、といった場合は、この手順で常に有効にできます。必要な人だけ実行してください。
+If Wi-Fi also hangs while idle, or other work runs out of memory, the steps below keep them enabled all the time. Do this only if you need it.
 
-## SSHでCardputerに接続する
+## Connect Cardputer by SSH
 ```bash
 ssh user@host_or_ip_addres_of_cardputer
 ```
 
-## Wi-Fi の省電力を切る
+## Turn Wi-Fi power save off
 
-省電力が有効だと、Wi-Fi が固まって SSH がつながらなくなることがあります。切ると、バッテリーの減りは少し早くなります。以下は NetworkManager を使っている本体向けです。
+With power save on, Wi-Fi can hang and SSH stops connecting. Turning it off drains the battery a little faster. These steps are for devices that use NetworkManager.
 
-確認:
+Check:
 
 ```bash
 /usr/sbin/iw dev wlan0 get power_save
 ```
 
-設定する(設定ファイルを1つ作る):
+Set it (creates one config file):
 
 ```bash
 printf '[connection]\nwifi.powersave = 2\n' | sudo tee /etc/NetworkManager/conf.d/99-wifi-powersave-off.conf
 ```
 
-反映するには再起動します。
+Restart the device to apply it.
 
 ```bash
 sudo reboot
 ```
 
-起動後にもう一度確認して、`Power save: off` なら完了です。
+Check again after the restart. `Power save: off` means it worked.
 
-元に戻す(このあと再起動):
+Undo (then restart):
 
 ```bash
 sudo rm /etc/NetworkManager/conf.d/99-wifi-powersave-off.conf
 ```
 
-## スワップを追加する(1GB)
+## Add swap (1 GB)
 
-CardputerZero はメモリが少なく、元からあるスワップ(zram)はメモリを圧縮して使うものです。SD カードにスワップを足すと余裕が増えますが、SD カードへの書き込みが増え、スワップを使う場面では遅くなります。SD カードの空きは 2GB 以上を目安にしてください。
+The CardputerZero has little memory, and its built-in swap (zram) only compresses memory. Swap on the SD card gives more room, but it writes more to the card and is slow when used. Have at least 2 GB free on the SD card.
 
-確認:
+Check:
 
 ```bash
 /usr/sbin/swapon --show; free -h; df -h /
 ```
 
-作成して有効にする(`/var/cz-swap` がまだないときだけ):
+Create and enable it (only if `/var/cz-swap` does not exist yet):
 
 ```bash
 sudo fallocate -l 1G /var/cz-swap && sudo chmod 600 /var/cz-swap && sudo mkswap /var/cz-swap && sudo swapon -p 10 /var/cz-swap
 ```
 
-再起動後も有効にする:
+Keep it enabled after restart:
 
 ```bash
 grep -q '^/var/cz-swap ' /etc/fstab || echo '/var/cz-swap none swap sw,pri=10,nofail 0 0' | sudo tee -a /etc/fstab
 ```
 
-優先度を 10 にしているので、zram を先に使い、足りないときだけ SD カードを使います。`/var/cz-swap` が有効な本体では、`cz-install.py` は作業中のスワップを追加しません。
+With priority 10, zram is used first and the SD card only when that is not enough. While `/var/cz-swap` is enabled, `cz-install.py` does not add its temporary swap.
 
-元に戻す:
+Undo:
 
 ```bash
 sudo swapoff /var/cz-swap && sudo sed -i '\|^/var/cz-swap |d' /etc/fstab && sudo rm /var/cz-swap
